@@ -10,8 +10,8 @@
   ],
   "version": "0.0.0",
   "compatibility": {
-    "minimum": "13",
-    "verified": "13"
+    "minimum": "14",
+    "verified": "14.371"
   },
   "relationships": {
     "systems": [
@@ -19,8 +19,16 @@
         "id": "pf1",
         "type": "system",
         "compatibility": {
-          "minimum": "11"
+          "minimum": "12.1",
+          "verified": "12.1"
         }
+      }
+    ],
+    "requires": [
+      {
+        "id": "lib-wrapper",
+        "type": "module",
+        "reason": "Used to render written text in item summaries on actor sheets and in containers, which PF1 draws without a hook."
       }
     ]
   },

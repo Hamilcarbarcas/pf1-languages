@@ -41,9 +41,13 @@ export function groupLanguages(list) {
     if (!categories.has(category)) categories.set(category, []);
     categories.get(category).push({ li, label: lang?.label ?? li.textContent.trim() });
 
-    const tooltip = lang ? tooltipFor(lang) : "";
     const label = li.querySelector("label");
+    // PF1 puts "known from another source" on the label of a language a race or item grants. Our
+    // tooltip replaces it, so it becomes our first line.
+    const other = label?.dataset.tooltip ? `<div><em>${foundry.utils.escapeHTML(game.i18n.localize(label.dataset.tooltip))}</em></div>` : "";
+    const tooltip = (other && lang ? other : "") + (lang ? tooltipFor(lang) : "");
     if (tooltip && label) {
+      delete label.dataset.tooltip;
       label.dataset.tooltipHtml = tooltip;
       label.dataset.tooltipDirection = "RIGHT";
     }

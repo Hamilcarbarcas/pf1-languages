@@ -32,10 +32,18 @@ function writableLanguages() {
 /*  Editor menu (§9.1)                           */
 /* -------------------------------------------- */
 
-function spanCommand(menu, preserve) {
+/**
+ * Toggles a span mark. Core v14 keeps a mark's classes in `classes`, apart from the other captured
+ * attributes in `_preserve`, so equal marks made here and read back from saved text match.
+ */
+function spanCommand(menu, classes, preserve = () => ({})) {
   const { toggleMark } = foundry.prosemirror.commands;
-  return (state, dispatch, view) => toggleMark(menu.schema.marks.span, { _preserve: preserve() })(state, dispatch, view);
+  return (state, dispatch, view) =>
+    toggleMark(menu.schema.marks.span, { classes, _preserve: preserve() })(state, dispatch, view);
 }
+
+const isWrittenMark = (mark, type) =>
+  mark.type === type && String(mark.attrs.classes ?? "").split(" ").includes(WRITTEN_CLASS);
 
 function removeLanguageCommand(menu) {
   return (state, dispatch) => {
@@ -50,10 +58,8 @@ function selectedPassages(state, type) {
   const ids = new Set();
   const collect = (marks) => {
     for (const mark of marks) {
-      const preserve = mark.type === type ? mark.attrs._preserve : null;
-      if (String(preserve?.class ?? "").split(" ").includes(WRITTEN_CLASS) && preserve["data-lang-id"]) {
-        ids.add(preserve["data-lang-id"]);
-      }
+      const id = isWrittenMark(mark, type) ? mark.attrs._preserve?.["data-lang-id"] : null;
+      if (id) ids.add(id);
     }
   };
   const { from, to, empty, $from } = state.selection;
@@ -99,8 +105,7 @@ function onMenuDropDowns(menu, menus) {
     groups.get(group).push({
       action: `pfl-lang-${lang.key}`,
       title: lang.label,
-      cmd: spanCommand(menu, () => ({
-        class: WRITTEN_CLASS,
+      cmd: spanCommand(menu, WRITTEN_CLASS, () => ({
         "data-lang": lang.key,
         "data-lang-dc": String(DIFFICULTIES[difficulty]),
         "data-lang-id": foundry.utils.randomID(),
@@ -119,7 +124,7 @@ function onMenuDropDowns(menu, menus) {
     {
       action: "pfl-name",
       title: game.i18n.localize("PFL.Editor.Name"),
-      cmd: spanCommand(menu, () => ({ class: NAME_CLASS })),
+      cmd: spanCommand(menu, NAME_CLASS),
     },
     {
       action: "pfl-remove",
@@ -206,12 +211,6 @@ function onRenderTextPage(sheet, element) {
   renderWritten(element, { asReader: readerPreview.has(entryId) });
 }
 
-/** PF1 item sheets (V1): the description and any other enriched text. */
-function onRenderItemSheet(_sheet, html) {
-  const root = html instanceof HTMLElement ? html : html?.[0];
-  if (root) renderWritten(root);
-}
-
 /** GM-only header control on journals: preview the entry as a character who reads no languages. */
 function onJournalHeaderControls(app, controls) {
   if (!game.user.isGM) return;
@@ -231,16 +230,15 @@ function onJournalHeaderControls(app, controls) {
   });
 }
 
-/** Re-renders open journals and item sheets that contain written language. */
+/**
+ * Re-renders open journals and item sheets that contain written language. Item summaries open on
+ * actor sheets are not redrawn.
+ */
 export const rerenderWritten = foundry.utils.debounce(() => {
   for (const app of foundry.applications.instances.values()) {
-    if (app.document?.documentName !== "JournalEntry" || !app.rendered) continue;
+    const kind = app.document?.documentName;
+    if ((kind !== "JournalEntry" && kind !== "Item") || !app.rendered) continue;
     if (app.element?.querySelector(`.${WRITTEN_CLASS}`)) app.render();
-  }
-  for (const app of Object.values(ui.windows)) {
-    if (app.document?.documentName === "Item" && app.rendered && app.element?.[0]?.querySelector(`.${WRITTEN_CLASS}`)) {
-      app.render();
-    }
   }
 }, 200);
 
@@ -248,28 +246,32 @@ function onActorChange(actor) {
   if (actor && actor === game.user.character) rerenderWritten();
 }
 
-/** PF1 renders item summaries on the actor sheet without a hook; wraps the method that does. */
+/**
+ * PF1 renders item summaries (actor sheets, and a container's contents) without a hook; wraps the
+ * method that does. It resolves after the slide-open animation, so the stylesheet hides marked text
+ * in a summary until it has been rendered here. Sheets reopen their summaries through the same
+ * method after a redraw, so those are covered too.
+ */
+const SUMMARY_TARGETS = [
+  "pf1.applications.actor.abstract.ActorSheetPF.prototype._toggleItemSummary",
+  "pf1.applications.item.ContainerSheetPF.prototype._toggleItemSummary",
+];
+
+async function afterItemSummary(wrapped, event, elem, ...args) {
+  const result = await wrapped(event, elem, ...args);
+  const summary = elem?.querySelector?.(".item-summary");
+  if (summary) renderWritten(summary);
+  return result;
+}
+
 function wrapItemSummary() {
-  const proto = pf1?.applications?.actor?.ActorSheetPF?.prototype;
-  if (!proto?.openItemSummary) return;
-  const after = async function (wrapped, elem, ...args) {
-    const result = await wrapped(elem, ...args);
-    const summary = elem?.querySelector?.(".item-summary");
-    if (summary) renderWritten(summary);
-    return result;
-  };
-  if (game.modules.get("lib-wrapper")?.active) {
-    libWrapper.register(MODULE_ID, "pf1.applications.actor.ActorSheetPF.prototype.openItemSummary", after, "WRAPPER");
-    return;
+  for (const target of SUMMARY_TARGETS) {
+    try {
+      libWrapper.register(MODULE_ID, target, afterItemSummary, "WRAPPER");
+    } catch (err) {
+      console.error(`${MODULE_ID} | Could not wrap ${target}:`, err);
+    }
   }
-  // Fallback without libWrapper: plain patch.
-  if (proto.openItemSummary._pflWrapped) return;
-  const original = proto.openItemSummary;
-  const patched = function (...args) {
-    return after.call(this, original.bind(this), ...args);
-  };
-  patched._pflWrapped = true;
-  proto.openItemSummary = patched;
 }
 
 export function registerWrittenHooks() {
@@ -282,7 +284,9 @@ export function registerWrittenHooks() {
   });
   Hooks.on("getProseMirrorMenuDropDowns", onMenuDropDowns);
   Hooks.on("renderJournalEntryPageTextSheet", onRenderTextPage);
-  Hooks.on("renderItemSheetPF", onRenderItemSheet);
+  // PF1 item sheets: the description and any other enriched text. A part redrawn alone brings new,
+  // unrendered spans; the ones already rendered are skipped.
+  Hooks.on("renderItemSheetPF", (_sheet, element) => renderWritten(element));
   Hooks.on("getHeaderControlsJournalEntrySheet", onJournalHeaderControls);
   Hooks.once("setup", wrapItemSummary);
 }

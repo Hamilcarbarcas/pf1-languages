@@ -257,23 +257,23 @@
 
 /* ---- Headings in the languages selector (§5.7) ---- */
 
-.pf1-v2.trait-selector.languages .trait-list ol {
+.pf1.trait-selector.languages .trait-list ol {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.pf1-v2.trait-selector.languages .trait-list .pfl-tier-label {
+.pf1.trait-selector.languages .trait-list .pfl-tier-label {
   margin: 0.6rem 0 0.2rem;
   font-size: var(--font-size-16, 16px);
   border-bottom: 1px solid var(--color-border, #7a7971);
 }
 
-.pf1-v2.trait-selector.languages .trait-list .pfl-tier-group:first-child > .pfl-tier-label {
+.pf1.trait-selector.languages .trait-list .pfl-tier-group:first-child > .pfl-tier-label {
   margin-top: 0;
 }
 
-.pf1-v2.trait-selector.languages .trait-list .pfl-category-label {
+.pf1.trait-selector.languages .trait-list .pfl-category-label {
   margin: 0.35rem 0 0.1rem;
   border: none;
   font-size: var(--font-size-12, 12px);
@@ -282,33 +282,34 @@
 }
 
 /* A heading goes when the search leaves nothing under it. */
-.pf1-v2.trait-selector.languages .trait-list :is(.pfl-tier-group, .pfl-category-group):not(:has(li[data-choice]:not(.search-mismatch))) {
+.pf1.trait-selector.languages .trait-list :is(.pfl-tier-group, .pfl-category-group):not(:has(li[data-choice]:not(.search-mismatch))) {
   display: none;
 }
 
 /* Little Helper's own category icon and name, which the headings replace. */
-.pf1-v2.trait-selector.languages .pfl-tier-group li > label > :is(.lil-icon, .lil-lang-type) {
+.pf1.trait-selector.languages .pfl-tier-group li > label > :is(.lil-icon, .lil-lang-type) {
   display: none;
 }
 
-.application.pf1-v2.trait-selector.languages .trait-list .pfl-tier-group li > label {
+.application.pf1.trait-selector.languages .trait-list .pfl-tier-group li > label {
   grid-template-columns: min-content 1fr;
 }
 
 /* ---- Dialects in the languages selector (§5.5) ---- */
 
-.pf1-v2.trait-selector.languages .trait-list li.pfl-has-dialects {
+.pf1.trait-selector.languages .trait-list li.pfl-has-dialects {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0 0.25rem;
 }
 
-.pf1-v2.trait-selector.languages .trait-list li.pfl-has-dialects > label {
+.pf1.trait-selector.languages .trait-list li.pfl-has-dialects > label {
   flex: 0 1 auto;
   min-width: 0;
 }
 
-.pf1-v2.trait-selector.languages .trait-list li.pfl-has-dialects > .pfl-dialect-summary {
+.pf1.trait-selector.languages .trait-list li.pfl-has-dialects > .pfl-dialect-summary {
   flex: 1 1 0;
   min-width: 0;
   overflow: hidden;
@@ -319,7 +320,7 @@
   opacity: 0.7;
 }
 
-.pf1-v2.trait-selector.languages .trait-list li.pfl-has-dialects > .pfl-dialect-caret {
+.pf1.trait-selector.languages .trait-list li.pfl-has-dialects > .pfl-dialect-caret {
   flex: 0 0 auto;
   width: 1.5rem;
   height: 1.5rem;
@@ -332,19 +333,20 @@
   line-height: 1;
 }
 
-.pf1-v2.trait-selector.languages .trait-list li.pfl-dialect-row {
+/* The dialect choices sit inside the language's own item, on a line of their own. */
+.pf1.trait-selector.languages .trait-list li.pfl-has-dialects > .pfl-dialect-row {
+  flex: 1 0 100%;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   padding: 0 0 0.25rem 1.5rem;
 }
 
-.pf1-v2.trait-selector.languages .trait-list li.pfl-dialect-row[hidden],
-.pf1-v2.trait-selector.languages .trait-list li.pfl-dialect-row.search-mismatch {
+.pf1.trait-selector.languages .trait-list li.pfl-has-dialects > .pfl-dialect-row[hidden] {
   display: none;
 }
 
-.pf1-v2.trait-selector.languages .trait-list li.pfl-dialect-row > button.pfl-dialect {
+.pf1.trait-selector.languages .trait-list .pfl-dialect-row > button.pfl-dialect {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -362,7 +364,7 @@
   cursor: pointer;
 }
 
-.pf1-v2.trait-selector.languages .trait-list li.pfl-dialect-row > button.pfl-dialect[aria-pressed="false"] {
+.pf1.trait-selector.languages .trait-list .pfl-dialect-row > button.pfl-dialect[aria-pressed="false"] {
   opacity: 0.75;
 }
 
@@ -430,6 +432,12 @@
 }
 
 /* ---- Written text (§9.2) ---- */
+
+/* An item summary on an actor sheet shows its text while it slides open, before the module has
+   rendered it for this reader: keep marked text hidden until then. */
+.item-summary span.pfl-written[data-lang]:not([data-pfl-rendered]) {
+  visibility: hidden;
+}
 
 span.pfl-written.pfl-written-full {
   text-decoration: underline dotted;

@@ -200,7 +200,8 @@ function onAstoraRestEnded(record) {
  * Fires only on the client that rested, which owns the actor.
  */
 function onActorRest(actor, options) {
-  if (!options?.restoreDailyUses || !actor?.isOwner) return;
+  // A rest without the dialog (PF1's skip-prompt setting) leaves the option out; it is true then.
+  if (options?.restoreDailyUses === false || !actor?.isOwner) return;
   markRest(actor);
 }
 
@@ -211,7 +212,7 @@ export function registerComprehendHooks(rerenderMessages) {
   Hooks.on("pf1RollRequests.rollComplete", onRollComplete);
   Hooks.on("pf1RollRequests.resultAmended", onResultAmended);
   Hooks.on("astoraRestEnded", onAstoraRestEnded);
-  Hooks.on("pf1ActorRest", onActorRest);
+  Hooks.on("pf1.rest", onActorRest);
   // The GM's view of other messages' rows depends on every character's results and rests.
   Hooks.on("updateActor", (_actor, changes) => {
     const flags = changes.flags?.[MODULE_ID];

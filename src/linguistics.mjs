@@ -37,12 +37,13 @@ export function tuning() {
 /*  The character                                */
 /* -------------------------------------------- */
 
+// Skills are items in PF1 v12; getSkillInfo gives the skill's prepared data, or null.
 export function linguisticsRanks(actor) {
-  return Number(actor?.system?.skills?.[SKILL]?.rank) || 0;
+  return Number(actor?.getSkillInfo?.(SKILL)?.rank) || 0;
 }
 
 export function linguisticsMod(actor) {
-  return Number(actor?.system?.skills?.[SKILL]?.mod) || 0;
+  return Number(actor?.getSkillInfo?.(SKILL)?.mod) || 0;
 }
 
 /** Signature Skill or Rogue's Edge for Linguistics: the boolean flag first, the item name second. */

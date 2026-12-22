@@ -18,9 +18,10 @@ export function canDecipherHere(langKey) {
   return !!actor && actor.isOwner && !isIlliterate(actor) && canAttempt(actor, langKey);
 }
 
-const totalOf = (message) => {
-  const roll = message?.rolls?.[0];
-  return Number.isFinite(roll?.total) ? roll.total : null;
+/** A PF1 v12 roll gives `{ roll, message }`, or nothing when cancelled. */
+const totalOf = (result) => {
+  const total = result?.roll?.total;
+  return Number.isFinite(total) ? total : null;
 };
 
 /**
@@ -32,7 +33,8 @@ const totalOf = (message) => {
  */
 export async function decipher({ langKey, textId, dc }) {
   const actor = viewerActor();
-  if (!actor || !textId) return;
+  // PF1 v12 throws on a skill roll for a skill the actor doesn't have.
+  if (!actor || !textId || !actor.getSkillInfo(SKILL)) return;
   const prior = readResult(actor, textId);
 
   if (prior?.attempts) {
@@ -46,20 +48,19 @@ export async function decipher({ langKey, textId, dc }) {
 
   const bonus = scriptBonus(actor, langKey);
   const unlock = hasUnlock(actor);
-  const options = { rollMode: "blindroll" };
+  const options = { messageMode: "blind" };
   if (bonus) options.bonus = `${bonus}[${game.i18n.localize("PFL.Decipher.ScriptBonus")}]`;
   // 20 ranks with the unlock: roll twice and take the better.
   if (unlock && linguisticsRanks(actor) >= 20) options.dice = "2d20kh";
 
-  const message = await actor.rollSkill(SKILL, options);
-  const total = totalOf(message);
+  const total = totalOf(await actor.rollSkill(SKILL, options));
   if (total === null) return;
 
   // On a failure, a secret Wisdom check decides whether the reader draws a false conclusion.
   // With the 10-rank unlock there are no false conclusions.
   let falseConclusion = false;
   if (total < dc && !(unlock && linguisticsRanks(actor) >= 10)) {
-    const wis = await actor.rollAbilityTest("wis", { rollMode: "blindroll", skipDialog: true });
+    const wis = await actor.system.rollAbility("wis", { messageMode: "blind", skipDialog: true });
     const wisTotal = totalOf(wis);
     falseConclusion = wisTotal !== null && wisTotal < FALSE_CONCLUSION_DC;
   }

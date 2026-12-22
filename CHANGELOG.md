@@ -5,6 +5,8 @@ matching each release tag.
 
 ## [Unreleased]
 
+**Needs Foundry v14, PF1 v12.1 and libWrapper.**
+
 ### Added
 - **Language button** above the chat box, opening a language window: search at the top,
   filters for category, family and rarity, and each language's proper and common names side by
@@ -52,6 +54,11 @@ matching each release tag.
   squeezing in with it.
 - Common names now follow the Languages article, so many more languages have one ("Celestial" is
   also "Angelic"), here and in the language window.
+
+### Fixed
+- **A rest from the sheet without the rest dialog now starts a new day** (2026-12-21, untested).
+  With PF1's "skip roll prompts" setting on, the Rest button rests at once, and that rest didn't
+  count as a long rest for comprehension checks.
 
 ---
 

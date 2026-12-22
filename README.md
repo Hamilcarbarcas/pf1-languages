@@ -4,8 +4,9 @@
 
 ## Requirements
 
-- Foundry VTT v13
-- Pathfinder 1e system v11
+- Foundry VTT v14
+- Pathfinder 1e system v12.1
+- [libWrapper](https://foundryvtt.com/packages/lib-wrapper)
 - Optional: [PF1 Roll Requests](https://github.com/Hamilcarbarcas/pf1-roll-requests), for Linguistics checks on speech
 
 ## Contents

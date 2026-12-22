@@ -52,8 +52,8 @@ export const COMPREHEND_SLOT = "pfl-comprehend";
 
 export const ROLL_REQUESTS_ID = "pf1-roll-requests";
 
-/** Linguistics. */
-export const SKILL = "lin";
+/** Linguistics: PF1 v12's skill id (a skill item), also the skill named in roll requests. */
+export const SKILL = "linguistics";
 
 /** PF1 item boolean flag for the Linguistics skill unlock (Signature Skill, Rogue's Edge). */
 export const UNLOCK_FLAG = "signatureSkillLinguistics";
