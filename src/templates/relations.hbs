@@ -1,0 +1,30 @@
+<div class="pfl-config">
+  <p class="pfl-config-hint">{{hint}}</p>
+  <div class="pfl-config-head pfl-relation-head">
+    <span>{{localize "PFL.Relations.First"}}</span>
+    <span>{{localize "PFL.Relations.Second"}}</span>
+    <span>{{localize "PFL.Relations.Relation"}}</span>
+    <span></span>
+  </div>
+  <div class="pfl-config-list">
+    {{#each rows}}
+      <div class="pfl-config-row pfl-relation-row" data-index="{{index}}">
+        <select data-field="a">
+          <option value=""></option>
+          {{#each @root.choices}}<option value="{{value}}" {{#if (eq value ../a)}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <select data-field="b">
+          <option value=""></option>
+          {{#each @root.choices}}<option value="{{value}}" {{#if (eq value ../b)}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <select data-field="dc">
+          {{#each @root.dcs}}<option value="{{value}}" {{#if (eq value ../dc)}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <a class="pfl-relation-remove" data-action="removeRow" data-tooltip="PFL.Relations.Remove"
+           aria-label="{{localize "PFL.Relations.Remove"}}"><i class="fa-solid fa-trash" inert></i></a>
+      </div>
+    {{else}}
+      <p class="pfl-config-muted pfl-relation-empty">{{localize "PFL.Relations.Empty"}}</p>
+    {{/each}}
+  </div>
+</div>

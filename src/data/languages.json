@@ -1,0 +1,1236 @@
+{
+  "_generated": "pathfinder-db tools/export_languages.py; do not edit by hand",
+  "languages": {
+    "abyssal": {
+      "label": "Abyssal",
+      "commonName": "Demon Speak",
+      "alias": "Demonic",
+      "speakers": "Demons, Chaotic Evil outsiders",
+      "category": "outsider",
+      "tier": "common",
+      "state": "living",
+      "family": "barazuth",
+      "familyLabel": "Barazuth",
+      "script": "barazhad",
+      "dialects": []
+    },
+    "aekamian": {
+      "label": "Aekamian",
+      "commonName": "Valian",
+      "alias": null,
+      "speakers": "Sundered Vale, Hinterlands",
+      "category": "human",
+      "tier": "common",
+      "state": "living",
+      "family": "untheric",
+      "familyLabel": "Untheric",
+      "script": "cuneus",
+      "dialects": [
+        {
+          "key": "coastalaekamian",
+          "label": "Coastal Aekamian"
+        },
+        {
+          "key": "oldaekamian",
+          "label": "Old Aekamian"
+        },
+        {
+          "key": "brunicaekamian",
+          "label": "Brunic Aekamian"
+        }
+      ]
+    },
+    "akkadian": {
+      "label": "Akkadian",
+      "commonName": "Azzerheian",
+      "alias": null,
+      "speakers": "Azzerheim Valley",
+      "category": "human",
+      "tier": "common",
+      "state": "living",
+      "family": "untheric",
+      "familyLabel": "Untheric",
+      "script": "cuneus",
+      "dialects": [
+        {
+          "key": "azzorani",
+          "label": "Azzorani"
+        },
+        {
+          "key": "drennish",
+          "label": "Drennish"
+        }
+      ]
+    },
+    "aklav": {
+      "label": "Aklav",
+      "commonName": "Draconic",
+      "alias": null,
+      "speakers": "Dragons",
+      "category": "racial",
+      "tier": "common",
+      "state": "living",
+      "family": "aklav",
+      "familyLabel": "Aklav",
+      "script": "lokharic",
+      "dialects": []
+    },
+    "aklo": {
+      "label": "Aklo",
+      "commonName": "Far Speak",
+      "alias": null,
+      "speakers": "Derro, Far Realm Natives",
+      "category": "outsider",
+      "tier": "uncommon",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": null,
+      "dialects": []
+    },
+    "allisan": {
+      "label": "Al-Lisan",
+      "commonName": "Submani",
+      "alias": null,
+      "speakers": "Submana",
+      "category": "human",
+      "tier": "common",
+      "state": "living",
+      "family": "barazuth",
+      "familyLabel": "Barazuth",
+      "script": "abjadi",
+      "dialects": []
+    },
+    "alternic": {
+      "label": "Alternic",
+      "commonName": "Alternian",
+      "alias": null,
+      "speakers": "Alternian Peninsula",
+      "category": "human",
+      "tier": "common",
+      "state": "living",
+      "family": "alternic",
+      "familyLabel": "Alternic",
+      "script": "mycana",
+      "dialects": [
+        {
+          "key": "alterni",
+          "label": "Alterni"
+        },
+        {
+          "key": "vedini",
+          "label": "Vedini"
+        },
+        {
+          "key": "pollan",
+          "label": "Pollan"
+        },
+        {
+          "key": "vathiki",
+          "label": "Vathiki"
+        },
+        {
+          "key": "tyrak",
+          "label": "Tyrak"
+        },
+        {
+          "key": "crotan",
+          "label": "Crotan"
+        },
+        {
+          "key": "gerai",
+          "label": "Gerai"
+        },
+        {
+          "key": "geronti",
+          "label": "Geronti"
+        }
+      ]
+    },
+    "ancientalternic": {
+      "label": "Ancient Alternic",
+      "commonName": "Old Old Alternic",
+      "alias": null,
+      "speakers": null,
+      "category": "human",
+      "tier": "uncommon",
+      "state": "dead",
+      "family": "alternic",
+      "familyLabel": "Alternic",
+      "script": "mycana",
+      "dialects": []
+    },
+    "ancientnetherese": {
+      "label": "Ancient Netherese",
+      "commonName": "Old Netherese",
+      "alias": null,
+      "speakers": null,
+      "category": "human",
+      "tier": "uncommon",
+      "state": "dead",
+      "family": "netherese",
+      "familyLabel": "Netherese",
+      "script": "lokharic",
+      "dialects": []
+    },
+    "aquan": {
+      "label": "Aquan",
+      "commonName": "Aquatic Speak",
+      "alias": null,
+      "speakers": "Aquatic Outsiders",
+      "category": "outsider",
+      "tier": "common",
+      "state": "living",
+      "family": "barazuth",
+      "familyLabel": "Barazuth",
+      "script": "barazhad",
+      "dialects": []
+    },
+    "auran": {
+      "label": "Auran",
+      "commonName": "Aerial Speak",
+      "alias": null,
+      "speakers": "Air-based Outsiders",
+      "category": "outsider",
+      "tier": "common",
+      "state": "living",
+      "family": "barazuth",
+      "familyLabel": "Barazuth",
+      "script": "barazhad",
+      "dialects": []
+    },
+    "barazuth": {
+      "label": "Barazuth",
+      "commonName": null,
+      "alias": null,
+      "speakers": null,
+      "category": "lost",
+      "tier": "restricted",
+      "state": "dead",
+      "family": "barazuth",
+      "familyLabel": "Barazuth",
+      "script": "barazhad",
+      "dialects": []
+    },
+    "bloodstonecreole": {
+      "label": "Bloodstone Creole",
+      "commonName": "Freespeek",
+      "alias": null,
+      "speakers": "Bloodstone Peninsula",
+      "category": "human",
+      "tier": "common",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": "cirth",
+      "dialects": [
+        {
+          "key": "augi",
+          "label": "Augi"
+        },
+        {
+          "key": "ranti",
+          "label": "Ranti"
+        },
+        {
+          "key": "senna",
+          "label": "Senna"
+        },
+        {
+          "key": "mig",
+          "label": "Mig"
+        },
+        {
+          "key": "franna",
+          "label": "Franna"
+        }
+      ]
+    },
+    "celestial": {
+      "label": "Celestial",
+      "commonName": "Angelic",
+      "alias": null,
+      "speakers": "Good Outsiders",
+      "category": "outsider",
+      "tier": "common",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": "aetherion",
+      "dialects": []
+    },
+    "classicalalternic": {
+      "label": "Classical Alternic",
+      "commonName": "Old Alternic",
+      "alias": null,
+      "speakers": null,
+      "category": "human",
+      "tier": "uncommon",
+      "state": "dead",
+      "family": "alternic",
+      "familyLabel": "Alternic",
+      "script": "mycana",
+      "dialects": []
+    },
+    "common": {
+      "label": "Common",
+      "commonName": "Trade Speak",
+      "alias": null,
+      "speakers": "Surface Denizens",
+      "category": "trade",
+      "tier": "common",
+      "state": "living",
+      "family": "common",
+      "familyLabel": "Common",
+      "script": "cirth",
+      "dialects": []
+    },
+    "daraktan": {
+      "label": "Daraktan",
+      "commonName": "Orcish",
+      "alias": null,
+      "speakers": "Orcs",
+      "category": "racial",
+      "tier": "common",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": "dethek",
+      "dialects": []
+    },
+    "dathiri": {
+      "label": "Dathiri",
+      "commonName": "Khani",
+      "alias": null,
+      "speakers": "Khan Plains",
+      "category": "human",
+      "tier": "common",
+      "state": "living",
+      "family": "neksapi",
+      "familyLabel": "Neksapi",
+      "script": "neksapic",
+      "dialects": []
+    },
+    "eldraic": {
+      "label": "Eldraic",
+      "commonName": "Elvish",
+      "alias": null,
+      "speakers": "Elves",
+      "category": "racial",
+      "tier": "common",
+      "state": "living",
+      "family": "eldraic",
+      "familyLabel": "Eldraic",
+      "script": "tengwar",
+      "dialects": [
+        {
+          "key": "ithileldraic",
+          "label": "Ithil Eldraic"
+        },
+        {
+          "key": "anareldraic",
+          "label": "Anar Eldraic"
+        },
+        {
+          "key": "sylvaneldraic",
+          "label": "Sylvan Eldraic"
+        },
+        {
+          "key": "feyeldraic",
+          "label": "Fey Eldraic"
+        },
+        {
+          "key": "avarieleldraic",
+          "label": "Avariel Eldraic"
+        },
+        {
+          "key": "alueldraic",
+          "label": "Alu Eldraic"
+        },
+        {
+          "key": "dorthanileldraic",
+          "label": "Dorthanil Eldraic"
+        }
+      ]
+    },
+    "gaelain": {
+      "label": "Gaelain",
+      "commonName": "Sebasti",
+      "alias": null,
+      "speakers": "Sebaste",
+      "category": "human",
+      "tier": "common",
+      "state": "living",
+      "family": "gaelain",
+      "familyLabel": "Gaelain",
+      "script": "lepontic",
+      "dialects": []
+    },
+    "ghukliak": {
+      "label": "Ghukliak",
+      "commonName": "Goblin",
+      "alias": null,
+      "speakers": "Goblins, Hobgoblins, Bugbears",
+      "category": "racial",
+      "tier": "common",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": "dethek",
+      "dialects": [
+        {
+          "key": "ghurkaal",
+          "label": "Ghur'Kaal"
+        }
+      ]
+    },
+    "giththuun": {
+      "label": "Gith'thuun",
+      "commonName": "Gith",
+      "alias": null,
+      "speakers": "Githyanki, Githzerai",
+      "category": "racial",
+      "tier": "uncommon",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": "tirsu",
+      "dialects": [
+        {
+          "key": "githtarak",
+          "label": "Gith'tarak"
+        },
+        {
+          "key": "githmodaal",
+          "label": "Gith'Modaal"
+        }
+      ]
+    },
+    "gnim": {
+      "label": "Gnim",
+      "commonName": "Gnomish",
+      "alias": null,
+      "speakers": "Gnomes",
+      "category": "racial",
+      "tier": "common",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": "dethek",
+      "dialects": []
+    },
+    "ignan": {
+      "label": "Ignan",
+      "commonName": "Flame Speak",
+      "alias": null,
+      "speakers": "Fire-based Outsiders",
+      "category": "outsider",
+      "tier": "common",
+      "state": "living",
+      "family": "barazuth",
+      "familyLabel": "Barazuth",
+      "script": "barazhad",
+      "dialects": []
+    },
+    "imaskari": {
+      "label": "Imaskari",
+      "commonName": null,
+      "alias": null,
+      "speakers": null,
+      "category": "lost",
+      "tier": "restricted",
+      "state": "dead",
+      "family": "netherese",
+      "familyLabel": "Netherese",
+      "script": "lokharic",
+      "dialects": []
+    },
+    "infernal": {
+      "label": "Infernal",
+      "commonName": "Devil Speak",
+      "alias": null,
+      "speakers": "Devils, Lawful Evil outsiders",
+      "category": "outsider",
+      "tier": "common",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": "netherion",
+      "dialects": []
+    },
+    "jannti": {
+      "label": "Jannti",
+      "commonName": "Genie Speak",
+      "alias": null,
+      "speakers": "Genies",
+      "category": "outsider",
+      "tier": "uncommon",
+      "state": "living",
+      "family": "barazuth",
+      "familyLabel": "Barazuth",
+      "script": "barazhad",
+      "dialects": [
+        {
+          "key": "dao",
+          "label": "Dao"
+        },
+        {
+          "key": "djinni",
+          "label": "Djinni"
+        },
+        {
+          "key": "efreeti",
+          "label": "Efreeti"
+        },
+        {
+          "key": "marid",
+          "label": "Marid"
+        }
+      ]
+    },
+    "jotun": {
+      "label": "Jotun",
+      "commonName": "Giantish",
+      "alias": null,
+      "speakers": "Giantkin",
+      "category": "racial",
+      "tier": "common",
+      "state": "living",
+      "family": "barazuth",
+      "familyLabel": "Barazuth",
+      "script": "barazhad",
+      "dialects": [
+        {
+          "key": "jogishk",
+          "label": "Jogishk"
+        },
+        {
+          "key": "jotunhaug",
+          "label": "Jotunhaug"
+        },
+        {
+          "key": "jotunild",
+          "label": "Jotunild"
+        },
+        {
+          "key": "jotunise",
+          "label": "Jotunise"
+        },
+        {
+          "key": "jotunskye",
+          "label": "Jotunskye"
+        },
+        {
+          "key": "jotunstein",
+          "label": "Jotunstein"
+        },
+        {
+          "key": "jotunuvar",
+          "label": "Jotunuvar"
+        }
+      ]
+    },
+    "keqtal": {
+      "label": "Keqtal",
+      "commonName": "Gripplian",
+      "alias": null,
+      "speakers": "Grippli",
+      "category": "racial",
+      "tier": "uncommon",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": null,
+      "dialects": []
+    },
+    "khuzdul": {
+      "label": "Khuzdul",
+      "commonName": "Dwarvish",
+      "alias": null,
+      "speakers": "Dwarves",
+      "category": "racial",
+      "tier": "common",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": "dethek",
+      "dialects": [
+        {
+          "key": "nargazun",
+          "label": "Nargazun"
+        },
+        {
+          "key": "baragkhaz",
+          "label": "Barag-Khaz"
+        },
+        {
+          "key": "narkhadun",
+          "label": "Nar-Khadun"
+        },
+        {
+          "key": "duergan",
+          "label": "Duergan"
+        },
+        {
+          "key": "kazadvarn",
+          "label": "Kazad-Varn"
+        }
+      ]
+    },
+    "lakthun": {
+      "label": "Lak'thun",
+      "commonName": "Gnollish",
+      "alias": null,
+      "speakers": "Gnolls",
+      "category": "racial",
+      "tier": "common",
+      "state": "living",
+      "family": "barazuth",
+      "familyLabel": "Barazuth",
+      "script": "barazhad",
+      "dialects": []
+    },
+    "lurien": {
+      "label": "Lurien",
+      "commonName": "Halfling",
+      "alias": null,
+      "speakers": "Halflings",
+      "category": "racial",
+      "tier": "uncommon",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": "cirth",
+      "dialects": []
+    },
+    "necril": {
+      "label": "Necril",
+      "commonName": null,
+      "alias": null,
+      "speakers": "Undead",
+      "category": "secret",
+      "tier": "uncommon",
+      "state": "living",
+      "family": "barazuth",
+      "familyLabel": "Barazuth",
+      "script": "barazhad",
+      "dialects": []
+    },
+    "nekhari": {
+      "label": "Nekhari",
+      "commonName": "Mulhorandi",
+      "alias": null,
+      "speakers": "Mulhorand",
+      "category": "human",
+      "tier": "common",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": "nekhenic",
+      "dialects": []
+    },
+    "neksapi": {
+      "label": "Neksapi",
+      "commonName": null,
+      "alias": null,
+      "speakers": null,
+      "category": "lost",
+      "tier": "restricted",
+      "state": "dead",
+      "family": "neksapi",
+      "familyLabel": "Neksapi",
+      "script": "neksapic",
+      "dialects": []
+    },
+    "netherese": {
+      "label": "Netherese",
+      "commonName": null,
+      "alias": null,
+      "speakers": "Magna Pativa",
+      "category": "human",
+      "tier": "common",
+      "state": "living",
+      "family": "netherese",
+      "familyLabel": "Netherese",
+      "script": "lokharic",
+      "dialects": []
+    },
+    "nimdraic": {
+      "label": "Nimdraic",
+      "commonName": "Drow",
+      "alias": null,
+      "speakers": "Drow",
+      "category": "racial",
+      "tier": "common",
+      "state": "living",
+      "family": "eldraic",
+      "familyLabel": "Eldraic",
+      "script": "tengwar",
+      "dialects": []
+    },
+    "norskar": {
+      "label": "Norskar",
+      "commonName": "Umbrian",
+      "alias": null,
+      "speakers": "Nittergard",
+      "category": "human",
+      "tier": "common",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": "dagrun",
+      "dialects": [
+        {
+          "key": "umbrian",
+          "label": "Umbrian"
+        },
+        {
+          "key": "rahsemi",
+          "label": "Rahsemi"
+        },
+        {
+          "key": "findalan",
+          "label": "Findalan"
+        }
+      ]
+    },
+    "protean": {
+      "label": "Protean",
+      "commonName": null,
+      "alias": null,
+      "speakers": "Proteans",
+      "category": "outsider",
+      "tier": "restricted",
+      "state": "living",
+      "family": "barazuth",
+      "familyLabel": "Barazuth",
+      "script": null,
+      "dialects": []
+    },
+    "qualith": {
+      "label": "Qualith",
+      "commonName": null,
+      "alias": null,
+      "speakers": "Illithids",
+      "category": "racial",
+      "tier": "uncommon",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": "qualith",
+      "dialects": []
+    },
+    "quevquel": {
+      "label": "Quevquel",
+      "commonName": "Beholder Speak",
+      "alias": null,
+      "speakers": "Beholders",
+      "category": "racial",
+      "tier": "uncommon",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": null,
+      "dialects": []
+    },
+    "reikstein": {
+      "label": "Reikstein",
+      "commonName": "Rein",
+      "alias": null,
+      "speakers": "Reinestad",
+      "category": "human",
+      "tier": "common",
+      "state": "living",
+      "family": "untheric",
+      "familyLabel": "Untheric",
+      "script": "cuneus",
+      "dialects": []
+    },
+    "seldruin": {
+      "label": "Seldruin",
+      "commonName": null,
+      "alias": null,
+      "speakers": null,
+      "category": "lost",
+      "tier": "restricted",
+      "state": "dead",
+      "family": "eldraic",
+      "familyLabel": "Eldraic",
+      "script": "tengwar",
+      "dialects": []
+    },
+    "shinjiro": {
+      "label": "Shinjiro",
+      "commonName": "Shan Luni",
+      "alias": null,
+      "speakers": "Shan Lun",
+      "category": "human",
+      "tier": "common",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": "hanji",
+      "dialects": [
+        {
+          "key": "shinjironokotengo",
+          "label": "Shinjiro-no-Kotengo"
+        },
+        {
+          "key": "shinjironokatashigo",
+          "label": "Shinjiro-no-Katashigo"
+        }
+      ]
+    },
+    "silenttongue": {
+      "label": "Silent Tongue",
+      "commonName": "Silent Drow",
+      "alias": "Drow Sign",
+      "speakers": "Drow",
+      "category": "secret",
+      "tier": "uncommon",
+      "state": "living",
+      "family": "eldraic",
+      "familyLabel": "Eldraic",
+      "script": null,
+      "dialects": []
+    },
+    "silvaran": {
+      "label": "Silvaran",
+      "commonName": "Druidic",
+      "alias": null,
+      "speakers": "Druids",
+      "category": "secret",
+      "tier": "restricted",
+      "state": "living",
+      "family": "gaelain",
+      "familyLabel": "Gaelain",
+      "script": "lepontic",
+      "dialects": []
+    },
+    "sylvan": {
+      "label": "Sylvan",
+      "commonName": "Fey Speak",
+      "alias": null,
+      "speakers": "Fey, Intelligent Plants",
+      "category": "outsider",
+      "tier": "common",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": "tengwar",
+      "dialects": []
+    },
+    "tarikovian": {
+      "label": "Tarikovian",
+      "commonName": null,
+      "alias": null,
+      "speakers": null,
+      "category": "human",
+      "tier": "uncommon",
+      "state": "dead",
+      "family": "untheric",
+      "familyLabel": "Untheric",
+      "script": "cuneus",
+      "dialects": []
+    },
+    "terran": {
+      "label": "Terran",
+      "commonName": "Stone Speak",
+      "alias": null,
+      "speakers": "Earth-based Outsiders",
+      "category": "outsider",
+      "tier": "common",
+      "state": "living",
+      "family": "barazuth",
+      "familyLabel": "Barazuth",
+      "script": "barazhad",
+      "dialects": []
+    },
+    "thievescant": {
+      "label": "Thieves Cant",
+      "commonName": "Thief Sign",
+      "alias": null,
+      "speakers": "Rogues",
+      "category": "secret",
+      "tier": "restricted",
+      "state": "living",
+      "family": "common",
+      "familyLabel": "Common",
+      "script": "cirth",
+      "dialects": []
+    },
+    "trollspeak": {
+      "label": "Trollspeak",
+      "commonName": "Troll",
+      "alias": null,
+      "speakers": "Trolls",
+      "category": "racial",
+      "tier": "uncommon",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": null,
+      "dialects": []
+    },
+    "uluthin": {
+      "label": "Uluthin",
+      "commonName": "Abolethan",
+      "alias": null,
+      "speakers": "Aboleths",
+      "category": "racial",
+      "tier": "uncommon",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": "uluuthkai",
+      "dialects": []
+    },
+    "undercommon": {
+      "label": "Undercommon",
+      "commonName": "Undertrade Speak",
+      "alias": null,
+      "speakers": "Underdark Denizens",
+      "category": "trade",
+      "tier": "common",
+      "state": "living",
+      "family": null,
+      "familyLabel": null,
+      "script": "tengwar",
+      "dialects": []
+    },
+    "untheric": {
+      "label": "Untheric",
+      "commonName": "Old Untheric",
+      "alias": null,
+      "speakers": null,
+      "category": "human",
+      "tier": "uncommon",
+      "state": "dead",
+      "family": "untheric",
+      "familyLabel": "Untheric",
+      "script": "cuneus",
+      "dialects": []
+    },
+    "vassarith": {
+      "label": "Vassarith",
+      "commonName": "Dragonborn",
+      "alias": null,
+      "speakers": "Dragonborn",
+      "category": "racial",
+      "tier": "common",
+      "state": "living",
+      "family": "aklav",
+      "familyLabel": "Aklav",
+      "script": "vassilik",
+      "dialects": []
+    },
+    "yipyak": {
+      "label": "Yipyak",
+      "commonName": "Kobold",
+      "alias": null,
+      "speakers": "Kobolds",
+      "category": "racial",
+      "tier": "common",
+      "state": "living",
+      "family": "aklav",
+      "familyLabel": "Aklav",
+      "script": "lokharic",
+      "dialects": []
+    }
+  },
+  "scripts": {
+    "abjadi": {
+      "label": "Abjadi",
+      "logographic": false
+    },
+    "aetherion": {
+      "label": "Aetherion",
+      "logographic": false
+    },
+    "barazhad": {
+      "label": "Barazhad",
+      "logographic": false
+    },
+    "cirth": {
+      "label": "Cirth",
+      "logographic": false
+    },
+    "cuneus": {
+      "label": "Cuneus",
+      "logographic": false
+    },
+    "dagrun": {
+      "label": "Dagrun",
+      "logographic": false
+    },
+    "dethek": {
+      "label": "Dethek",
+      "logographic": false
+    },
+    "hanji": {
+      "label": "Hanji",
+      "logographic": true
+    },
+    "lepontic": {
+      "label": "Lepontic",
+      "logographic": false
+    },
+    "lokharic": {
+      "label": "Lokharic",
+      "logographic": false
+    },
+    "mycana": {
+      "label": "Mycana",
+      "logographic": false
+    },
+    "nekhenic": {
+      "label": "Nekhenic",
+      "logographic": true
+    },
+    "neksapic": {
+      "label": "Neksapic",
+      "logographic": true
+    },
+    "netherion": {
+      "label": "Netherion",
+      "logographic": false
+    },
+    "qualith": {
+      "label": "Qualith",
+      "logographic": false
+    },
+    "tengwar": {
+      "label": "Tengwar",
+      "logographic": false
+    },
+    "tirsu": {
+      "label": "Tir'su",
+      "logographic": false
+    },
+    "uluuthkai": {
+      "label": "Uluuth'kai",
+      "logographic": false
+    },
+    "vassilik": {
+      "label": "Vassilik",
+      "logographic": false
+    }
+  },
+  "raceBonusLanguages": {
+    "Aasimar": [
+      "aklav",
+      "khuzdul",
+      "eldraic",
+      "gnim",
+      "ghukliak",
+      "sylvan"
+    ],
+    "Dragonborn": [
+      "aklav",
+      "eldraic",
+      "khuzdul",
+      "gnim"
+    ],
+    "Drow": [
+      "abyssal",
+      "common",
+      "aklav",
+      "gnim",
+      "khuzdul"
+    ],
+    "Duergar": [
+      "daraktan",
+      "ghukliak",
+      "gnim",
+      "jotun",
+      "nimdraic",
+      "terran"
+    ],
+    "Duskwalker": [
+      "aklav"
+    ],
+    "Dwarf": [
+      "jotun",
+      "gnim",
+      "ghukliak",
+      "daraktan",
+      "terran",
+      "undercommon"
+    ],
+    "Dwarf, Brass-Hand": [
+      "jotun",
+      "gnim",
+      "ghukliak",
+      "daraktan",
+      "terran",
+      "undercommon"
+    ],
+    "Dwarf, Deephammer": [
+      "jotun",
+      "gnim",
+      "ghukliak",
+      "daraktan",
+      "terran",
+      "undercommon"
+    ],
+    "Elf": [
+      "celestial",
+      "aklav",
+      "lakthun",
+      "gnim",
+      "ghukliak",
+      "daraktan",
+      "sylvan"
+    ],
+    "Elf, Fey": [
+      "celestial",
+      "aklav",
+      "lakthun",
+      "gnim",
+      "ghukliak",
+      "daraktan",
+      "sylvan"
+    ],
+    "Elf, Moon": [
+      "celestial",
+      "aklav",
+      "lakthun",
+      "gnim",
+      "ghukliak",
+      "daraktan",
+      "sylvan"
+    ],
+    "Elf, Sun": [
+      "celestial",
+      "aklav",
+      "sylvan"
+    ],
+    "Elf, Sylvan": [
+      "celestial",
+      "aklav",
+      "lakthun",
+      "gnim",
+      "ghukliak",
+      "daraktan",
+      "sylvan"
+    ],
+    "Fetchling": [
+      "aquan",
+      "auran",
+      "aklav",
+      "ignan",
+      "terran",
+      "undercommon"
+    ],
+    "Gnome": [
+      "aklav",
+      "khuzdul",
+      "eldraic",
+      "jotun",
+      "ghukliak",
+      "daraktan"
+    ],
+    "Goblin": [
+      "common",
+      "aklav",
+      "khuzdul",
+      "lakthun",
+      "gnim",
+      "daraktan"
+    ],
+    "Goliath": [
+      "khuzdul",
+      "lakthun",
+      "terran"
+    ],
+    "Half-Orc": [
+      "abyssal",
+      "aklav",
+      "jotun",
+      "lakthun",
+      "ghukliak"
+    ],
+    "Halfling": [
+      "khuzdul",
+      "eldraic",
+      "gnim",
+      "ghukliak"
+    ],
+    "Hobgoblin": [
+      "aklav",
+      "khuzdul",
+      "infernal",
+      "jotun",
+      "daraktan"
+    ],
+    "Ifrit": [
+      "aquan",
+      "auran",
+      "jannti",
+      "terran"
+    ],
+    "Kobold": [
+      "common",
+      "aklav",
+      "ghukliak",
+      "undercommon"
+    ],
+    "Ogrillon": [
+      "khuzdul",
+      "jotun",
+      "lakthun",
+      "ghukliak",
+      "undercommon"
+    ],
+    "Orc": [
+      "khuzdul",
+      "jotun",
+      "lakthun",
+      "ghukliak",
+      "undercommon"
+    ],
+    "Oread": [
+      "aquan",
+      "auran",
+      "ignan",
+      "jannti",
+      "undercommon"
+    ],
+    "Suli": [
+      "aklav",
+      "aquan",
+      "auran",
+      "ignan",
+      "terran"
+    ],
+    "Svirfneblin": [
+      "common",
+      "aklav",
+      "khuzdul",
+      "nimdraic",
+      "ghukliak",
+      "daraktan",
+      "terran"
+    ],
+    "Sylph": [
+      "aquan",
+      "ignan",
+      "jannti",
+      "terran"
+    ],
+    "Tiefling": [
+      "aklav",
+      "khuzdul",
+      "eldraic",
+      "gnim",
+      "ghukliak",
+      "daraktan"
+    ],
+    "Undine": [
+      "auran",
+      "jannti",
+      "ignan",
+      "terran"
+    ]
+  }
+}

@@ -1,0 +1,511 @@
+/* ---- Chat picker (§8) ---- */
+
+#pfl-language-picker.pfl-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0 0 0.25rem;
+  font-size: var(--font-size-12, 12px);
+}
+
+#pfl-language-picker.pfl-picker .pfl-picker-button {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.35rem;
+  height: 1.6rem;
+  padding: 0 0.5rem;
+  font-size: inherit;
+  line-height: 1;
+}
+
+#pfl-language-picker.pfl-picker .pfl-picker-button > i {
+  flex: 0 0 auto;
+  opacity: 0.6;
+}
+
+#pfl-language-picker.pfl-picker .pfl-picker-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#pfl-language-picker.pfl-picker.pfl-active .pfl-picker-button > i {
+  opacity: 1;
+  color: var(--color-warm-2, #ee9b3a);
+}
+
+#pfl-language-picker.pfl-picker .pfl-picker-clear {
+  flex: 0 0 auto;
+  display: none;
+  padding: 0 0.25rem;
+  opacity: 0.7;
+}
+
+#pfl-language-picker.pfl-picker.pfl-active .pfl-picker-clear {
+  display: inline-block;
+}
+
+/* ---- Picker window ---- */
+
+.pfl-picker-app .window-content {
+  padding: 0.5rem;
+}
+
+.pfl-picker-app .pfl-picker-window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: 0.4rem;
+}
+
+.pfl-picker-app .pfl-picker-search {
+  position: relative;
+}
+
+.pfl-picker-app .pfl-picker-search > i {
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.pfl-picker-app .pfl-picker-search input {
+  width: 100%;
+  padding-left: 1.75rem;
+}
+
+.pfl-picker-app .pfl-picker-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+  font-size: var(--font-size-12, 12px);
+}
+
+.pfl-picker-app .pfl-picker-filters select {
+  flex: 1 1 7rem;
+  min-width: 0;
+  height: 1.6rem;
+  font-size: inherit;
+}
+
+.pfl-picker-app .pfl-picker-known {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+.pfl-picker-app .pfl-picker-head,
+.pfl-picker-app .pfl-picker-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.pfl-picker-app .pfl-picker-head {
+  padding: 0 0.4rem 0.2rem;
+  font-size: var(--font-size-11, 11px);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+  border-bottom: 1px solid var(--color-border, #7a7971);
+}
+
+.pfl-picker-app .pfl-picker-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.pfl-picker-app .pfl-picker-group-label {
+  margin: 0.5rem 0 0.1rem;
+  padding: 0 0.4rem 0.1rem;
+  font-size: var(--font-size-12, 12px);
+  font-weight: bold;
+  border-bottom: 1px solid var(--color-border, #7a7971);
+}
+
+.pfl-picker-app .pfl-picker-row {
+  padding: 0.2rem 0.4rem;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.pfl-picker-app .pfl-picker-row[hidden],
+.pfl-picker-app .pfl-picker-group[hidden] {
+  display: none;
+}
+
+.pfl-picker-app .pfl-picker-row:hover {
+  background: var(--color-hover-bg, rgba(0, 0, 0, 0.08));
+}
+
+.pfl-picker-app .pfl-picker-row.pfl-selected {
+  background: var(--color-selection-bg, rgba(238, 155, 58, 0.25));
+  font-weight: bold;
+}
+
+.pfl-picker-app .pfl-picker-row .pfl-picker-name,
+.pfl-picker-app .pfl-picker-row .pfl-picker-common {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pfl-picker-app .pfl-picker-row .pfl-picker-common {
+  opacity: 0.7;
+}
+
+.pfl-picker-app .pfl-picker-row.pfl-picker-dialect .pfl-picker-name {
+  padding-left: 1rem;
+  font-size: var(--font-size-12, 12px);
+}
+
+.pfl-picker-app .pfl-picker-row.pfl-picker-none {
+  font-style: italic;
+}
+
+.pfl-picker-app .pfl-picker-empty {
+  margin: 1rem 0;
+  text-align: center;
+  opacity: 0.7;
+}
+
+/* ---- Message badge ---- */
+
+/* The badge sits between the sender and the timestamp, all on one line. Core's header wraps, so
+   the sender takes a zero basis (it shrinks and ellipsizes instead of pushing the timestamp down). */
+.chat-message.pfl-message .message-header .message-sender {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-message.pfl-message .message-header .message-metadata {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.chat-message.pfl-message .message-header .pfl-badge {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0 0.4rem;
+  font-size: var(--font-size-11, 11px);
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.chat-message.pfl-message .message-header .pfl-badge > i {
+  flex: 0 0 auto;
+}
+
+.chat-message.pfl-message .message-header .pfl-badge .pfl-badge-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-message.pfl-message .pfl-badge.pfl-badge-full {
+  color: var(--color-level-success, #2a8a2a);
+}
+
+.chat-message.pfl-message .pfl-badge.pfl-how-magic {
+  color: var(--color-level-info, #3a6fd8);
+}
+
+.chat-message.pfl-message .pfl-badge.pfl-badge-partial {
+  color: var(--color-level-warning, #b8860b);
+}
+
+.chat-message.pfl-message .pfl-badge.pfl-badge-identified,
+.chat-message.pfl-message .pfl-badge.pfl-badge-none {
+  color: var(--color-level-error, #b03030);
+}
+
+.chat-message.pfl-message.pfl-tier-identified .message-content,
+.chat-message.pfl-message.pfl-tier-none .message-content {
+  font-style: italic;
+}
+
+/* ---- Comprehension check (§10.4) ---- */
+
+.chat-message .pfl-comprehend {
+  margin-top: 0.35rem;
+  padding-top: 0.25rem;
+  border-top: 1px dashed var(--color-border, #7a7971);
+}
+
+.chat-message .pfl-comprehend .pfl-comprehend-label {
+  font-size: var(--font-size-11, 11px);
+  opacity: 0.75;
+  margin-bottom: 0.15rem;
+}
+
+/* ---- Headings in the languages selector (§5.7) ---- */
+
+.pf1-v2.trait-selector.languages .trait-list ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pf1-v2.trait-selector.languages .trait-list .pfl-tier-label {
+  margin: 0.6rem 0 0.2rem;
+  font-size: var(--font-size-16, 16px);
+  border-bottom: 1px solid var(--color-border, #7a7971);
+}
+
+.pf1-v2.trait-selector.languages .trait-list .pfl-tier-group:first-child > .pfl-tier-label {
+  margin-top: 0;
+}
+
+.pf1-v2.trait-selector.languages .trait-list .pfl-category-label {
+  margin: 0.35rem 0 0.1rem;
+  border: none;
+  font-size: var(--font-size-12, 12px);
+  font-weight: bold;
+  opacity: 0.8;
+}
+
+/* A heading goes when the search leaves nothing under it. */
+.pf1-v2.trait-selector.languages .trait-list :is(.pfl-tier-group, .pfl-category-group):not(:has(li[data-choice]:not(.search-mismatch))) {
+  display: none;
+}
+
+/* Little Helper's own category icon and name, which the headings replace. */
+.pf1-v2.trait-selector.languages .pfl-tier-group li > label > :is(.lil-icon, .lil-lang-type) {
+  display: none;
+}
+
+.application.pf1-v2.trait-selector.languages .trait-list .pfl-tier-group li > label {
+  grid-template-columns: min-content 1fr;
+}
+
+/* ---- Dialects in the languages selector (§5.5) ---- */
+
+.pf1-v2.trait-selector.languages .trait-list li.pfl-has-dialects {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pf1-v2.trait-selector.languages .trait-list li.pfl-has-dialects > label {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.pf1-v2.trait-selector.languages .trait-list li.pfl-has-dialects > .pfl-dialect-summary {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  font-size: var(--font-size-11, 11px);
+  opacity: 0.7;
+}
+
+.pf1-v2.trait-selector.languages .trait-list li.pfl-has-dialects > .pfl-dialect-caret {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  line-height: 1;
+}
+
+.pf1-v2.trait-selector.languages .trait-list li.pfl-dialect-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 0 0.25rem 1.5rem;
+}
+
+.pf1-v2.trait-selector.languages .trait-list li.pfl-dialect-row[hidden],
+.pf1-v2.trait-selector.languages .trait-list li.pfl-dialect-row.search-mismatch {
+  display: none;
+}
+
+.pf1-v2.trait-selector.languages .trait-list li.pfl-dialect-row > button.pfl-dialect {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0.1rem 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pf1-v2.trait-selector.languages .trait-list li.pfl-dialect-row > button.pfl-dialect[aria-pressed="false"] {
+  opacity: 0.75;
+}
+
+/* ---- Config window (§4.3) ---- */
+
+.pfl-config-app .pfl-config {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.pfl-config-app .pfl-config-hint {
+  margin: 0 0 0.5rem;
+  font-size: var(--font-size-12, 12px);
+  opacity: 0.8;
+}
+
+.pfl-config-app .pfl-config-head,
+.pfl-config-app .pfl-config-row {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1.3fr) 5.5rem 10rem minmax(12rem, 2fr);
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.pfl-config-app .pfl-config-head {
+  font-weight: bold;
+  padding: 0 0.25rem 0.25rem;
+  border-bottom: 1px solid var(--color-border, #7a7971);
+}
+
+.pfl-config-app .pfl-config-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.pfl-config-app .pfl-config-group {
+  margin: 0.6rem 0 0.2rem;
+  padding: 0 0.25rem;
+  border-bottom: 1px solid var(--color-border, #7a7971);
+}
+
+.pfl-config-app .pfl-config-row {
+  padding: 0.2rem 0.25rem;
+}
+
+.pfl-config-app .pfl-config-muted,
+.pfl-config-app .pfl-config-meta {
+  opacity: 0.7;
+}
+
+.pfl-config-app .pfl-config-meta {
+  font-size: var(--font-size-11, 11px);
+}
+
+.pfl-config-app .pfl-config-check {
+  text-align: center;
+}
+
+.pfl-config-app .pfl-config-sample {
+  font-style: italic;
+  font-size: var(--font-size-12, 12px);
+}
+
+/* ---- Written text (§9.2) ---- */
+
+span.pfl-written.pfl-written-full {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--color-level-success, #2a8a2a);
+  text-underline-offset: 0.2em;
+}
+
+span.pfl-written.pfl-written-full.pfl-how-magic {
+  text-decoration-color: var(--color-level-info, #3a6fd8);
+}
+
+span.pfl-written.pfl-written-identified,
+span.pfl-written.pfl-written-partial,
+span.pfl-written.pfl-written-none {
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* ---- Script fonts window (§7) ---- */
+
+.pfl-script-app .pfl-config-head.pfl-script-head,
+.pfl-script-app .pfl-config-row.pfl-script-row {
+  grid-template-columns: minmax(12rem, 1.2fr) 12rem minmax(14rem, 2fr);
+}
+
+.pfl-script-app .pfl-config-sample.pfl-script-sample {
+  font-style: normal;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+span.pfl-written .pfl-punct {
+  font-family: var(--font-body, serif);
+  font-size: calc(1em / var(--pfl-scale, 1));
+}
+
+/* Words a reader caught, in the page's font (§11). */
+span.pfl-written .pfl-revealed {
+  font-family: var(--font-body, serif);
+  font-size: calc(1em / var(--pfl-scale, 1));
+}
+
+/* ---- Decipher control (§10.5) ---- */
+
+a.pfl-decipher {
+  display: inline-block;
+  margin-left: 0.3rem;
+  padding: 0 0.2rem;
+  font-family: var(--font-body, serif);
+  font-size: var(--font-size-12, 12px);
+  font-style: normal;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+a.pfl-decipher:hover {
+  opacity: 1;
+}
+
+a.pfl-decipher.pfl-busy {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* ---- Relations window (§10.2) ---- */
+
+.pfl-relations-app .pfl-config-head.pfl-relation-head,
+.pfl-relations-app .pfl-config-row.pfl-relation-row {
+  grid-template-columns: minmax(10rem, 1fr) minmax(10rem, 1fr) 15rem 1.5rem;
+}
+
+.pfl-relations-app .pfl-relation-remove {
+  text-align: center;
+  opacity: 0.7;
+}
+
+.pfl-relations-app .pfl-relation-empty {
+  margin: 1rem 0.25rem;
+}

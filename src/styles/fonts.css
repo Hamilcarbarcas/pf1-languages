@@ -1,0 +1,301 @@
+/* @font-face rules for FONTS in src/fonts.mjs (§7). Families are prefixed to avoid clashing with other modules. */
+
+@font-face {
+  font-family: "PFL Ar Ciela";
+  src: url("../fonts/polyglot/ArCiela.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Aztec";
+  src: url("../fonts/polyglot/Aztec.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Barazhad";
+  src: url("../fonts/polyglot/Barazhad.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Celestial";
+  src: url("../fonts/polyglot/Celestial.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Daedra";
+  src: url("../fonts/polyglot/Daedra.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Dark Eldar";
+  src: url("../fonts/polyglot/DarkEldar.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Davek";
+  src: url("../fonts/polyglot/Davek.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Dethek";
+  src: url("../fonts/polyglot/Dethek.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Dragon Alphabet";
+  src: url("../fonts/polyglot/dragon_alphabet.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Elder Futhark";
+  src: url("../fonts/polyglot/ElderFutharkFS.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Eltharin";
+  src: url("../fonts/polyglot/Eltharin.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Espruar";
+  src: url("../fonts/polyglot/Espruar.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Finger Alphabet";
+  src: url("../fonts/polyglot/FingerAlphabet.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Floki";
+  src: url("../fonts/polyglot/Floki.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL High Drowic";
+  src: url("../fonts/polyglot/HighDrowic.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Highschool Runes";
+  src: url("../fonts/polyglot/HighschoolRunes.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Infernal";
+  src: url("../fonts/polyglot/Infernal.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Iokharic";
+  src: url("../fonts/polyglot/Iokharic.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Jungle Slang";
+  src: url("../fonts/polyglot/JungleSlang.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Kargi";
+  src: url("../fonts/polyglot/Kargi.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Kremlin Premier";
+  src: url("../fonts/polyglot/KremlinPremier.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Mage Script";
+  src: url("../fonts/polyglot/MageScript.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Maras Eye";
+  src: url("../fonts/polyglot/MarasEye.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Meroitic Demotic";
+  src: url("../fonts/polyglot/MeroiticDemotic.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Miroslav Normal";
+  src: url("../fonts/polyglot/MiroslavNormal.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL MusiQwik";
+  src: url("../fonts/polyglot/MusiQwik.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Ny Stormning";
+  src: url("../fonts/polyglot/NyStormning.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Olde English";
+  src: url("../fonts/polyglot/OldeEnglish.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Olde Espruar";
+  src: url("../fonts/polyglot/OldeEspruar.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Olde Thorass";
+  src: url("../fonts/polyglot/OldeThorass.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Ophidian";
+  src: url("../fonts/polyglot/Ophidian.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Oriental";
+  src: url("../fonts/polyglot/Oriental.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Ork Glyphs";
+  src: url("../fonts/polyglot/OrkGlyphs.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Pulsian";
+  src: url("../fonts/polyglot/Pulsian.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Qijomi";
+  src: url("../fonts/polyglot/Qijomi.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Reanaarian";
+  src: url("../fonts/polyglot/Reanaarian.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Rellanic";
+  src: url("../fonts/polyglot/Rellanic.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Saurian";
+  src: url("../fonts/polyglot/Saurian.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Scrapbook Chinese";
+  src: url("../fonts/polyglot/ScrapbookChinese.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Semphari";
+  src: url("../fonts/polyglot/Semphari.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Skaven";
+  src: url("../fonts/polyglot/Skaven.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Tengwar";
+  src: url("../fonts/polyglot/Tengwar.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Thassilonian";
+  src: url("../fonts/polyglot/Thassilonian.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Thorass";
+  src: url("../fonts/polyglot/Thorass.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Tuzluca";
+  src: url("../fonts/polyglot/Tuzluca.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Valmaric";
+  src: url("../fonts/polyglot/Valmaric.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Old Italic Noto";
+  src: url("../fonts/noto/noto-sans-old-italic.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Linear B Noto";
+  src: url("../fonts/noto/noto-sans-linear-b.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Cuneiform Noto";
+  src: url("../fonts/noto/noto-sans-cuneiform.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PFL Egyptian Hieroglyphs Noto";
+  src: url("../fonts/noto/noto-sans-egyptian-hieroglyphs.woff2") format("woff2");
+  font-display: swap;
+}

@@ -1,0 +1,29 @@
+<div class="pfl-config">
+  <p class="pfl-config-hint">{{localize "PFL.Config.Hint"}}</p>
+  <div class="pfl-config-head">
+    <span>{{localize "PFL.Config.Language"}}</span>
+    <span data-tooltip="PFL.Config.RecognizableHint">{{localize "PFL.Config.Recognizable"}}</span>
+    <span>{{localize "PFL.Config.Phonology"}}</span>
+    <span>{{localize "PFL.Config.Sample"}}</span>
+  </div>
+  <div class="pfl-config-list">
+    {{#each groups}}
+      <h3 class="pfl-config-group">{{label}}</h3>
+      {{#each languages}}
+        <div class="pfl-config-row" data-key="{{key}}">
+          <div class="pfl-config-name">
+            <strong>{{label}}</strong>{{#if commonName}} <span class="pfl-config-muted">({{commonName}})</span>{{/if}}
+            <div class="pfl-config-meta">{{meta}}</div>
+          </div>
+          <div class="pfl-config-check">
+            <input type="checkbox" name="{{key}}.recognizable" {{checked recognizable}}>
+          </div>
+          <select name="{{key}}.phonology" data-phonology>
+            {{selectOptions @root.presets selected=phonology}}
+          </select>
+          <div class="pfl-config-sample">{{sample}}</div>
+        </div>
+      {{/each}}
+    {{/each}}
+  </div>
+</div>

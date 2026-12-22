@@ -1,0 +1,184 @@
+{
+  "PFL": {
+    "Save": "Save",
+    "Dead": "Dead",
+    "UnknownLanguage": "Unknown language",
+    "Picker": {
+      "Label": "Speak in a language",
+      "None": "No language",
+      "Title": "Speak in a Language",
+      "Search": "Search languages",
+      "Category": "Category",
+      "Family": "Family",
+      "Tier": "Rarity",
+      "AllCategories": "All categories",
+      "AllFamilies": "All families",
+      "AllTiers": "All rarities",
+      "KnownOnly": "Known by {speaker}",
+      "KnownOnlyHint": "Only languages the selected speaker knows.",
+      "Name": "Language",
+      "CommonName": "Common name",
+      "Empty": "No languages match."
+    },
+    "Badge": {
+      "Magic": "Understood through magic",
+      "Dialect": "A dialect you don't speak",
+      "Partial": "partly understood"
+    },
+    "Warn": {
+      "UnknownLanguage": "{actor} doesn't know {language}. Sent anyway."
+    },
+    "Category": {
+      "trade": "Trade",
+      "human": "Human",
+      "racial": "Racial",
+      "outsider": "Outsider",
+      "secret": "Secret",
+      "lost": "Lost",
+      "other": "Other",
+      "dead": "Dead (written only)"
+    },
+    "Tier": {
+      "common": "Common",
+      "uncommon": "Uncommon",
+      "restricted": "Restricted"
+    },
+    "Selector": {
+      "CommonName": "Common name",
+      "Speakers": "Typical speakers",
+      "Tier": {
+        "common": "Common Languages",
+        "uncommon": "Uncommon Languages",
+        "restricted": "Restricted Languages",
+        "other": "Other Languages"
+      },
+      "Category": {
+        "trade": "Trade",
+        "human": "Human",
+        "racial": "Racial",
+        "outsider": "Outsider",
+        "secret": "Secret",
+        "lost": "Dead/Lost",
+        "other": "Other"
+      }
+    },
+    "Dialects": {
+      "Toggle": "Dialects"
+    },
+    "Config": {
+      "Title": "Language Configuration",
+      "Open": "Configure Languages",
+      "MenuHint": "Which languages show their name to non-speakers, and how each one sounds when scrambled.",
+      "Hint": "Recognizable languages show their name to characters who don't speak them; others show as an unknown language. The sound sets the syllables used for gibberish.",
+      "Language": "Language",
+      "Recognizable": "Recognizable",
+      "RecognizableHint": "Non-speakers see this language's name.",
+      "Phonology": "Sound",
+      "Sample": "Sample",
+      "SampleText": "The bridge will not hold past nightfall, Kazrek.",
+      "Family": "{family} family",
+      "Script": "{script} script",
+      "Dialects": "{count} dialects",
+      "Reset": "Reset to Defaults",
+      "ResetConfirm": "Reset every language to its default recognizable setting and sound?"
+    },
+    "Editor": {
+      "Title": "Languages",
+      "Name": "Name (untranslated)",
+      "Remove": "Remove language",
+      "Difficulty": "Difficulty",
+      "NoPassage": "Put the cursor in text marked with a language, or select some.",
+      "Difficulties": {
+        "simple": "Simple message (DC {dc})",
+        "standard": "Standard text (DC {dc})",
+        "intricate": "Intricate or old (DC {dc})",
+        "ancient": "Exotic or very old (DC {dc})"
+      }
+    },
+    "Written": {
+      "Script": "{script} script",
+      "Unknown": "Unknown script",
+      "Illiterate": "Writing you can't read",
+      "PreviewOn": "View as Reader",
+      "PreviewOff": "Stop Viewing as Reader",
+      "Partial": "{language}, partly read",
+      "GM": "{language}, decipher DC {dc}"
+    },
+    "Scripts": {
+      "Title": "Script Fonts",
+      "Open": "Configure Script Fonts",
+      "MenuHint": "Which font draws each script in written text.",
+      "Hint": "Written text in a language a reader doesn't know is drawn in its script's font. The sample uses the first language written in that script.",
+      "Script": "Script",
+      "Font": "Font",
+      "Logographic": "logographic",
+      "ResetConfirm": "Reset every script to its default font?"
+    },
+    "Linguistics": "Linguistics",
+    "Comprehend": {
+      "Label": "Linguistics: try to follow what's said",
+      "GMLabel": "Linguistics: comprehension",
+      "Misheard": "{actor} misheard the {language}. Some of what they caught is wrong.",
+      "Misunderstood": "{actor} badly misunderstood the {language}. Most of what they caught is wrong."
+    },
+    "Decipher": {
+      "Title": "Decipher",
+      "Try": "Decipher (Linguistics)",
+      "Again": "Decipher again (a day's work)",
+      "Retry": "Another attempt at this text takes a day of uninterrupted work. Roll again?",
+      "ScriptBonus": "Shared script",
+      "FalseConclusion": "{actor} drew a false conclusion from the {language} text."
+    },
+    "Relations": {
+      "Title": "Language Relations",
+      "Open": "Configure Relations",
+      "MenuHint": "How closely languages and dialects are related, which sets the DC to comprehend one from another.",
+      "Hint": "Defaults: another dialect of a language {dialect}, a language in the same family {family}, a dead language in the family {dead}, anything else {unrelated}. A pair set here overrides them. Pair two dialects of one language for a dialect pair.",
+      "First": "Language or dialect",
+      "Second": "Related to",
+      "Relation": "Relation (DC)",
+      "Remove": "Remove pair",
+      "Add": "Add Pair",
+      "Empty": "No pairs set. The defaults apply.",
+      "Skipped": "Not saved (a dialect pairs only with another dialect of its language): {pairs}",
+      "DC": {
+        "5": "5: close dialect",
+        "10": "10: distant dialect",
+        "15": "15: close, same family",
+        "20": "20: moderate, same family",
+        "25": "25: distant, or dead in the family",
+        "30": "30: no meaningful relation",
+        "35": "35",
+        "40": "40"
+      }
+    },
+    "Settings": {
+      "ComprehendChecks": {
+        "Name": "Comprehension checks in chat",
+        "Hint": "Language messages carry a Linguistics check (PF1 Roll Requests) for characters who don't speak the language."
+      },
+      "FailBadly": {
+        "Name": "Speech failed by 6 or more",
+        "Hint": "What a listener makes of speech after failing the check by 6 or more.",
+        "None": "No understanding",
+        "Misheard": "An outright misunderstanding"
+      },
+      "RevealGist": {
+        "Name": "Words caught: basic meaning",
+        "Hint": "Share of words caught on a success. Also the size of a misheard reading."
+      },
+      "RevealSpecific": {
+        "Name": "Words caught: specific points",
+        "Hint": "Share of words caught on beating the DC by 5."
+      },
+      "IdentifyOffset": {
+        "Name": "Identification margin",
+        "Hint": "A check this far below the DC still names the language."
+      },
+      "WrongWordSplit": {
+        "Name": "Wrong words from the word list",
+        "Hint": "Share of wrong words taken from a list of common words. The rest are shuffled in from the same text."
+      }
+    }
+  }
+}

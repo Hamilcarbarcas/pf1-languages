@@ -1,0 +1,57 @@
+<div class="pfl-picker-window">
+  <div class="pfl-picker-controls">
+    <div class="pfl-picker-search">
+      <i class="fa-solid fa-magnifying-glass" inert></i>
+      <input type="search" name="search" value="{{filters.search}}" autocomplete="off"
+             placeholder="{{localize "PFL.Picker.Search"}}" aria-label="{{localize "PFL.Picker.Search"}}">
+    </div>
+    {{#if showFilters}}
+      <div class="pfl-picker-filters">
+        <select name="category" aria-label="{{localize "PFL.Picker.Category"}}">
+          <option value="">{{localize "PFL.Picker.AllCategories"}}</option>
+          {{#each categories}}<option value="{{value}}" {{#if (eq value @root.filters.category)}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <select name="family" aria-label="{{localize "PFL.Picker.Family"}}">
+          <option value="">{{localize "PFL.Picker.AllFamilies"}}</option>
+          {{#each families}}<option value="{{value}}" {{#if (eq value @root.filters.family)}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <select name="tier" aria-label="{{localize "PFL.Picker.Tier"}}">
+          <option value="">{{localize "PFL.Picker.AllTiers"}}</option>
+          {{#each tiers}}<option value="{{value}}" {{#if (eq value @root.filters.tier)}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        {{#if showKnownOnly}}
+          <label class="pfl-picker-known" data-tooltip="{{localize "PFL.Picker.KnownOnlyHint"}}">
+            <input type="checkbox" name="knownOnly" {{checked filters.knownOnly}}>
+            {{localize "PFL.Picker.KnownOnly" speaker=speaker}}
+          </label>
+        {{/if}}
+      </div>
+    {{/if}}
+  </div>
+
+  <div class="pfl-picker-head">
+    <span>{{localize "PFL.Picker.Name"}}</span>
+    <span>{{localize "PFL.Picker.CommonName"}}</span>
+  </div>
+
+  <div class="pfl-picker-list">
+    <a class="pfl-picker-row pfl-picker-none{{#unless current}} pfl-selected{{/unless}}" data-action="pick" data-value="">
+      <span class="pfl-picker-name">{{localize "PFL.Picker.None"}}</span>
+      <span class="pfl-picker-common"></span>
+    </a>
+    {{#each groups}}
+      <section class="pfl-picker-group">
+        <h4 class="pfl-picker-group-label">{{label}}</h4>
+        {{#each rows}}
+          <a class="pfl-picker-row{{#if isDialect}} pfl-picker-dialect{{/if}}{{#if selected}} pfl-selected{{/if}}"
+             data-action="pick" data-value="{{value}}" data-search="{{search}}" data-category="{{category}}"
+             data-family="{{family}}" data-tier="{{tier}}" data-known="{{known}}">
+            <span class="pfl-picker-name">{{label}}</span>
+            <span class="pfl-picker-common">{{commonName}}</span>
+          </a>
+        {{/each}}
+      </section>
+    {{/each}}
+    <p class="pfl-picker-empty" hidden>{{localize "PFL.Picker.Empty"}}</p>
+  </div>
+</div>

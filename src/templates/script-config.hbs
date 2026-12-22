@@ -1,0 +1,22 @@
+<div class="pfl-config">
+  <p class="pfl-config-hint">{{localize "PFL.Scripts.Hint"}}</p>
+  <div class="pfl-config-head pfl-script-head">
+    <span>{{localize "PFL.Scripts.Script"}}</span>
+    <span>{{localize "PFL.Scripts.Font"}}</span>
+    <span>{{localize "PFL.Config.Sample"}}</span>
+  </div>
+  <div class="pfl-config-list">
+    {{#each scripts}}
+      <div class="pfl-config-row pfl-script-row" data-key="{{key}}">
+        <div class="pfl-config-name">
+          <strong>{{label}}</strong>{{#if logographic}} <span class="pfl-config-muted">({{localize "PFL.Scripts.Logographic"}})</span>{{/if}}
+          <div class="pfl-config-meta">{{languages}}</div>
+        </div>
+        <select name="{{key}}">
+          {{selectOptions @root.fonts selected=fontId}}
+        </select>
+        <div class="pfl-config-sample pfl-script-sample">{{sample}}</div>
+      </div>
+    {{/each}}
+  </div>
+</div>
