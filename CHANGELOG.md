@@ -53,6 +53,11 @@ matching each release tag.
 - Common names now follow the Languages article, so many more languages have one ("Celestial" is
   also "Angelic"), here and in the language window.
 
+### Fixed
+- **A rest from the sheet without the rest dialog now starts a new day** (2026-12-21, untested).
+  With PF1's "skip roll prompts" setting on, the Rest button rests at once, and that rest didn't
+  count as a long rest for comprehension checks.
+
 ---
 
 Earlier releases: see the [GitHub Releases page](https://github.com/Hamilcarbarcas/pf1-languages/releases).
